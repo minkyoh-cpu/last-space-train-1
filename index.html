@@ -2093,7 +2093,7 @@ function unlockMenu(){
   if(next&&tab==0&&main&&!(innerHeight<700&&main.querySelector('.resume'))){const p_=document.createElement('div');p_.className='unlock';p_.textContent='🔒 '+next;main.append(p_)}
 }
 // ── 설정 ──
-const DEV_ALLOWED=true; // 출시할 때 false 로 바꾸면 개발자 모드가 사라짐
+const DEV_ALLOWED=false; // true 로 바꾸면 개발자 모드 사용 가능 (설정의 버전 글자 7번)
 function devToggle(){
   if(save.dev){const old=JSON.parse(save.bak);for(const k in save)delete save[k];Object.assign(save,old)}
   else{const bak=JSON.stringify(save);Object.assign(save,{dev:true,bak,coins:999999,gem:99999,open:CH.length-1,prog:300,atk:100,def:100,part:99999})}
@@ -3768,7 +3768,7 @@ addEventListener('keyup',e=>{if(DIR[e.code])held[DIR[e.code]]=false});
 addEventListener('blur',()=>{held.l=held.r=held.u=held.d=false;joy=null});
 addEventListener('resize',resize);
 buildSectors();
-resize();reset();if(DEV_ALLOWED&&!save.dev&&!save.devOnce){save.devOnce=1;devToggle()}else menu();requestAnimationFrame(loop);
+resize();reset();if(!DEV_ALLOWED&&save.dev)devToggle();else menu();requestAnimationFrame(loop);
 </script>
 </body>
 </html>
